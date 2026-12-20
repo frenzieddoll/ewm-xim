@@ -4,7 +4,7 @@
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; Author: frenzieddoll
-;; URL: https://github.com/frenzieddoll/ewm-xim
+;; URL: https://codeberg.org/frenzieddoll/ewm-xim
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "30.1") (xelb "0.23"))
 ;; Keywords: i18n

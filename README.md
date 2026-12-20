@@ -1,5 +1,9 @@
 # ewm-xim
 
+> The home of this package is <https://codeberg.org/frenzieddoll/ewm-xim>.
+> <https://github.com/frenzieddoll/ewm-xim> is a read-only mirror: please
+> send issues and pull requests to Codeberg.
+
 An XIM server in Emacs for [EWM](https://codeberg.org/ezemtsov/ewm), so that
 Emacs input methods (quail, DDSKK through ewm-skk) reach X clients running
 under Xwayland: xterm, GTK 3 apps with `GTK_IM_MODULE=xim`, Steam, Wine and
@@ -15,11 +19,15 @@ feeds their keys through the same relay (`ewm-im`).
   it is merged).
 - [XELB](https://github.com/emacs-exwm/xelb) 0.23 or later.
 
+EWM is not in `Package-Requires`: it is in no package archive, and many
+install it outside package.el (Nix, a distribution package).  package.el
+would then refuse to activate this package.
+
 ## Setup
 
 ```elisp
 (leaf ewm-xim
-  :vc (:url "https://github.com/frenzieddoll/ewm-xim")
+  :vc (:url "https://codeberg.org/frenzieddoll/ewm-xim")
   :after ewm
   :require t
   :config (ewm-xim-mode 1))
