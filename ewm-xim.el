@@ -720,7 +720,12 @@ It is aimed at SURFACE-ID and carries KEY, the `ewm-xim--key' to answer."
            (buffer (ewm--surface-buffer surface-id)))
       (let ((xcb:lsb (ewm-xim--client-lsb client)))
         (xcb:unmarshal press (vconcat event)))
-      (if (not (ewm-xim--composes-p buffer))
+      (if (or (zerop (slot-value press 'detail))
+              (not (ewm-xim--composes-p buffer)))
+          ;; Keycode 0 is no key: Xlib's stand-in for a commit it got.
+          ;; Xlib marks only one stand-in at a time as its own, so of
+          ;; commits that arrive together, the others come here and must
+          ;; go straight back, or their text stays in Xlib.
           (ewm-xim--hand-back key)
         (puthash surface-id ic ewm-xim--surface-ics)
         (ewm-im-key (ewm-xim--compositor-event (slot-value press 'detail)

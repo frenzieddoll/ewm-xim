@@ -510,6 +510,22 @@ libX11 fails XCreateIC on any attribute the server did not list."
       (ewm-xim-tests--press "ab" 'return)
       (should (equal (ewm-xim-tests--wait-typed "AB\n") "AB\n")))))
 
+(ert-deftest ewm-xim-xterm-takes-commits-in-a-burst ()
+  "Commits sent together all reach the client, even mid-composition.
+Xlib answers each with a keycode 0 stand-in but marks only one as its
+own: the others come back as forwarded keys and must go straight back."
+  (ewm-xim-tests--with-xterm
+    (ewm-xim-tests--with-method
+      (ewm-xim-tests--press "x")
+      (let ((ic (gethash 10 ewm-xim--surface-ics))
+            (ewm-im--composing 10))
+        (dolist (c (string-to-list "ABCDEFGHIJ"))
+          (ewm-xim--commit ic (string c)))
+        (ewm-xim-tests--pump 1.0))
+      (ewm-xim-tests--press 'return)
+      (should (equal (ewm-xim-tests--wait-typed "XABCDEFGHIJ\n")
+                     "XABCDEFGHIJ\n")))))
+
 (ert-deftest ewm-xim-offers-on-the-spot ()
   "Both styles are offered, preedit callbacks first."
   (skip-unless ewm-xim-tests--have-xim)
