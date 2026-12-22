@@ -38,6 +38,15 @@ script that starts EWM).  GTK 3 picks XIM by itself in the ja, ko, zh and th
 locales; elsewhere it also needs `GTK_IM_MODULE=xim`.  Do not set
 `GTK_IM_MODULE=xim` globally: Wayland GTK apps would break.
 
+## Known issues
+
+- `korean-hangul` loses the syllables it finishes: only the key that ends
+  them (a space, say) reaches the client.  That method inserts what it
+  finishes into the buffer instead of returning it, and the `ewm-im` relay
+  commits only what an input method returns.  Wayland clients are hit the
+  same way; it is not specific to XIM.  Seen with EWM `text-input-seam`
+  f08d907.
+
 ## Tests
 
 The tests start a private Xvfb, and load the module stubs from an EWM source
